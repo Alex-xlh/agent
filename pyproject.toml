@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "agent"
+version = "0.1.0"
+description = "A flexible and extensible multi-agent framework based on OpenAI API"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Alex-xlh" }
+]
+
+dependencies = [
+    "openai",
+    "pydantic",
+    "python-dotenv",
+    "requests",
+    "numpy",
+    "networkx",
+    "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+all = [
+    "qdrant-client",
+    "neo4j",
+    "sentence-transformers",
+]
+
+[project.urls]
+Homepage = "https://github.com/Alex-xlh/agent"
+Repository = "https://github.com/Alex-xlh/agent"
+Issues = "https://github.com/Alex-xlh/agent/issues"

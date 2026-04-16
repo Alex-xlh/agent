@@ -1,0 +1,17 @@
+# Core dependencies
+openai
+pydantic
+python-dotenv
+requests
+numpy
+networkx
+beautifulsoup4
+
+# Optional: vector database
+# qdrant-client
+
+# Optional: graph database
+# neo4j
+
+# Optional: embedding models
+# sentence-transformers
