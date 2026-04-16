@@ -1,12 +1,16 @@
 """
 Example: Basic usage of SimpleAgent with tools
 """
-from hello_agents import SimpleAgent, HelloAgentsLLM, ToolRegistry
-from hello_agents.tools.builtin.calculator import CalculatorTool
+from dotenv import load_dotenv
+from agent_core import SimpleAgent, AgentLLM, ToolRegistry
+from agent_core.tools.builtin.calculator import CalculatorTool
 
 def main():
-    # Initialize LLM (reads from .env)
-    llm = HelloAgentsLLM()
+    # Load environment variables from .env file
+    load_dotenv()
+
+    # Initialize LLM
+    llm = AgentLLM()
 
     # Create tool registry and register tools
     registry = ToolRegistry()

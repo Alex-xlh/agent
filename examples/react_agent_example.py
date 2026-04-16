@@ -1,13 +1,16 @@
 """
 Example: Using ReActAgent for complex reasoning tasks
 """
-from hello_agents import ReActAgent, HelloAgentsLLM, ToolRegistry
-from hello_agents.tools.builtin.search import SearchTool
-from hello_agents.tools.builtin.calculator import CalculatorTool
+from dotenv import load_dotenv
+from agent_core import ReActAgent, AgentLLM, ToolRegistry
+from agent_core.tools.builtin.search import SearchTool
+from agent_core.tools.builtin.calculator import CalculatorTool
 
 def main():
+    load_dotenv()
+
     # Initialize LLM
-    llm = HelloAgentsLLM()
+    llm = AgentLLM()
 
     # Register multiple tools
     registry = ToolRegistry()

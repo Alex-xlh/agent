@@ -1,12 +1,15 @@
 """
 Example: Using PlanAndSolveAgent for multi-step problem solving
 """
-from hello_agents import PlanAndSolveAgent, HelloAgentsLLM, ToolRegistry
-from hello_agents.tools.builtin.calculator import CalculatorTool
+from dotenv import load_dotenv
+from agent_core import PlanAndSolveAgent, AgentLLM, ToolRegistry
+from agent_core.tools.builtin.calculator import CalculatorTool
 
 def main():
+    load_dotenv()
+
     # Initialize LLM
-    llm = HelloAgentsLLM()
+    llm = AgentLLM()
 
     # Set up tools
     registry = ToolRegistry()

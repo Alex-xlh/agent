@@ -16,7 +16,7 @@ A flexible and extensible multi-agent framework built on top of OpenAI's native 
 
 ```
 my_agent/
-├── hello_agents/              # Main package
+├── agent_core/                # Main package
 │   ├── core/                  # Core components
 │   │   ├── llm.py             # LLM base class & configuration
 │   │   ├── agent.py           # Agent base class
@@ -44,26 +44,14 @@ my_agent/
 │   │   ├── embedding.py       # Embedding utilities
 │   │   ├── manager.py         # Memory manager
 │   │   ├── rag/               # RAG components
-│   │   │   ├── document.py    # Document processing
-│   │   │   └── pipeline.py    # RAG pipeline
-│   │   ├── storage/           # Storage backends
-│   │   │   ├── document_store.py # Document store
-│   │   │   ├── neo4j_store.py    # Neo4j graph store
-│   │   │   └── qdrant_store.py   # Qdrant vector store
-│   │   └── types/             # Memory types
-│   │       ├── working.py     # Working memory
-│   │       ├── episodic.py    # Episodic memory
-│   │       ├── semantic.py    # Semantic memory
-│   │       └── perceptual.py  # Perceptual memory
+│   │   ├── storage/           # Storage backends (Qdrant, Neo4j)
+│   │   └── types/             # Memory types (Working, Episodic, Semantic, Perceptual)
 │   └── utils/                 # Utilities
-│       ├── helpers.py         # Helper functions
-│       ├── logging.py         # Logging configuration
-│       └── serialization.py   # Serialization utilities
 ├── examples/                  # Example scripts
-├── setup.py                   # Package setup
+├── tests/                     # Unit tests
 ├── pyproject.toml             # Build configuration
 ├── requirements.txt           # Dependencies
-└── README.md                  # This file
+└── README.md
 ```
 
 ## 🚀 Quick Start
@@ -78,7 +66,7 @@ cd agent
 # Install dependencies
 pip install -r requirements.txt
 
-# Or install as a package
+# Or install as editable package
 pip install -e .
 ```
 
@@ -87,24 +75,25 @@ pip install -e .
 Create a `.env` file in the project root (see `.env.example`):
 
 ```env
-LLM_MODEL_ID=your-model-name
+LLM_MODEL_ID=qwen-plus
 LLM_API_KEY=your-api-key-here
-LLM_BASE_URL=your-api-base-url
+LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 ```
 
 ### Basic Usage
 
 ```python
-from hello_agents import SimpleAgent, HelloAgentsLLM, ToolRegistry
-from hello_agents.tools.builtin.search import SearchTool
-from hello_agents.tools.builtin.calculator import CalculatorTool
+from dotenv import load_dotenv
+from agent_core import SimpleAgent, AgentLLM, ToolRegistry
+from agent_core.tools.builtin.calculator import CalculatorTool
+
+load_dotenv()
 
 # Initialize LLM
-llm = HelloAgentsLLM()
+llm = AgentLLM()
 
 # Set up tools
 registry = ToolRegistry()
-registry.register_tool(SearchTool())
 registry.register_tool(CalculatorTool())
 
 # Create and run agent
@@ -116,14 +105,15 @@ print(response)
 ### Using ReAct Agent
 
 ```python
-from hello_agents import ReActAgent, HelloAgentsLLM, ToolRegistry
+from agent_core import ReActAgent, AgentLLM, ToolRegistry
+from agent_core.tools.builtin.search import SearchTool
 
-llm = HelloAgentsLLM()
+llm = AgentLLM()
 registry = ToolRegistry()
+registry.register_tool(SearchTool())
 
 agent = ReActAgent("researcher", llm, tool_registry=registry)
 response = agent.run("Research and summarize the latest AI trends")
-print(response)
 ```
 
 ## 🏗️ Architecture
@@ -140,10 +130,19 @@ print(response)
 ### Supported LLM Providers
 
 The framework supports any OpenAI-compatible API:
-- OpenAI
-- DeepSeek
-- Local models (via vLLM, Ollama, etc.)
-- Any OpenAI-compatible endpoint
+- OpenAI / DeepSeek / Qwen (DashScope) / Kimi (Moonshot)
+- ZhipuAI (GLM) / ModelScope
+- Local models via Ollama, vLLM, or any compatible endpoint
+
+## 🧪 Testing
+
+```bash
+# Install dev dependencies
+pip install -e ".[dev]"
+
+# Run tests
+pytest tests/ -v
+```
 
 ## 📝 Acknowledgements
 
